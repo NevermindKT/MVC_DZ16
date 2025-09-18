@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Friendship>
+
+<h2>Друзья и заявки</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Пользователь</th>
+            <th>Статус</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            var friend = f.RequesterId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+            ? f.Addressee
+            : f.Requester;
+
+            <tr>
+                <td>@friend.Email</td>
+                <td>@f.Status</td>
+                <td>
+                    @if (f.Status == FriendshipStatus.Pending && f.AddresseeId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+                    {
+                        <form asp-action="Accept" method="post">
+                            <input type="hidden" name="id" value="@f.Id" />
+                            <button class="btn btn-success">Принять</button>
+                        </form>
+                        <form asp-action="Reject" method="post">
+                            <input type="hidden" name="id" value="@f.Id" />
+                            <button class="btn btn-danger">Отклонить</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
