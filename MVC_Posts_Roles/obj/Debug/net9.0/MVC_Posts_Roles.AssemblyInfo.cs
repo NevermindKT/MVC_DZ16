@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MVC_Posts_Roles")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d3a2d4b69ae129bc5e89301aa8a81f2f16487f2")]
 [assembly: System.Reflection.AssemblyProductAttribute("MVC_Posts_Roles")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MVC_Posts_Roles")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

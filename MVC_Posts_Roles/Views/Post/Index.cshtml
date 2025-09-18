@@ -29,6 +29,10 @@
                 <td>@Html.DisplayFor(modelItem => item.User.UserName)</td>
                 <td>@item.CreatedAt.ToLocalTime().ToString("g")</td>
                 <td>
+                    <form asp-controller="Friendship" asp-action="SendRequest" method="post">
+                        <input type="hidden" name="userId" value="@item.User.Id" />
+                        <button type="submit" class="btn btn-sm btn-primary">Добавить в друзья</button>
+                    </form>
                     <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
                     <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
                     <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>

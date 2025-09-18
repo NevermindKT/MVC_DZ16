@@ -1,39 +1,30 @@
-﻿@model IEnumerable<Friendship>
+﻿@using System.Security.Claims
+@model IEnumerable<MVC_Posts_Roles.Models.Friendship>
 
-<h2>Друзья и заявки</h2>
+<h2>Мои друзья и заявки</h2>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Пользователь</th>
-            <th>Статус</th>
-            <th>Действие</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var f in Model)
+@foreach (var friendship in Model)
+{
+    <div>
+        @if (friendship.Status == FriendshipStatus.Pending && friendship.AddresseeId == User.FindFirstValue(ClaimTypes.NameIdentifier))
         {
-            var friend = f.RequesterId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
-            ? f.Addressee
-            : f.Requester;
-
-            <tr>
-                <td>@friend.Email</td>
-                <td>@f.Status</td>
-                <td>
-                    @if (f.Status == FriendshipStatus.Pending && f.AddresseeId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
-                    {
-                        <form asp-action="Accept" method="post">
-                            <input type="hidden" name="id" value="@f.Id" />
-                            <button class="btn btn-success">Принять</button>
-                        </form>
-                        <form asp-action="Reject" method="post">
-                            <input type="hidden" name="id" value="@f.Id" />
-                            <button class="btn btn-danger">Отклонить</button>
-                        </form>
-                    }
-                </td>
-            </tr>
+            <p>@friendship.Requester.UserName хочет добавить вас в друзья.</p>
+            <form asp-controller="Friendship" asp-action="Accept" method="post">
+                <input type="hidden" name="id" value="@friendship.Id" />
+                <button type="submit" class="btn btn-success btn-sm">Принять</button>
+            </form>
+            <form asp-controller="Friendship" asp-action="Reject" method="post">
+                <input type="hidden" name="id" value="@friendship.Id" />
+                <button type="submit" class="btn btn-danger btn-sm">Отклонить</button>
+            </form>
         }
-    </tbody>
-</table>
+        else if (friendship.Status == FriendshipStatus.Pending && friendship.RequesterId == User.FindFirstValue(ClaimTypes.NameIdentifier))
+        {
+            <p>Заявка отправлена пользователю @friendship.Addressee.UserName (ожидает ответа).</p>
+        }
+        else if (friendship.Status == FriendshipStatus.Accepted)
+        {
+            <p>✅ @friendship.Requester.UserName - @friendship.Addressee.UserName (друзья)</p>
+        }
+    </div>
+}

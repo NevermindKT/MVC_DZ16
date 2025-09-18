@@ -73,7 +73,6 @@ namespace MVC_Posts_Roles.Controllers
             return RedirectToAction("Index");
         }
 
-        // Отклонить заявку
         [HttpPost]
         public async Task<IActionResult> Reject(int id)
         {
@@ -89,5 +88,4 @@ namespace MVC_Posts_Roles.Controllers
             return RedirectToAction("Index");
         }
     }
-
 }
